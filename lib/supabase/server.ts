@@ -13,7 +13,7 @@ export const isSupabaseConfigured = () =>
   Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && publicKey());
 
 const fetchWithTimeout: typeof fetch = (input, init) =>
-  fetch(input, { ...init, signal: AbortSignal.timeout(5000) });
+  fetch(input, { ...init, signal: AbortSignal.timeout(2500) });
 
 export async function createClient() {
   const cookieStore = await cookies();

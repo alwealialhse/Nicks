@@ -26,7 +26,7 @@ type Response<T> = { data: T | null; error: unknown };
  * محاولات الشبكة في كل طلب (يُسرّع المعاينة كثيرًا).
  */
 let offlineUntil = 0;
-const OFFLINE_TTL = 60_000;
+const OFFLINE_TTL = 10 * 60_000;
 
 function must<T>(res: Response<T>): T {
   if (res.error) throw res.error;
