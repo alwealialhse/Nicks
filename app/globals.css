@@ -158,6 +158,11 @@ body {
     display: none;
   }
 
+  .topbar-glass {
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+
   .nav-glass {
     background: var(--nav);
     backdrop-filter: blur(18px) saturate(140%);

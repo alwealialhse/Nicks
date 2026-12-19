@@ -12,7 +12,7 @@ export function TopBar({
   avatarUrl?: string | null;
 }) {
   return (
-    <header className="sticky top-0 z-30 -mx-4 px-4 pb-2.5 pt-3">
+    <header className="topbar-glass sticky top-0 z-30 -mx-4 px-4 pb-2.5 pt-3">
       <div className="flex items-center gap-2.5">
         {avatarUrl ? (
           <Link
