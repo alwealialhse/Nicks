@@ -72,9 +72,20 @@ npm run dev                  # http://localhost:3000
 
 ## النشر على Vercel
 
-1. اربط المستودع بمشروع Vercel (Framework: Next.js، لا حاجة لأوامر بناء مخصّصة).
-2. أضف متغيرات البيئة `NEXT_PUBLIC_SUPABASE_URL` و `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
-3. انشر، ثم حدّث Redirect URLs في Supabase برابط النشر الجديد.
+**النشر الحالي (production):** <https://nicks-ragnarok-8fd3.vercel.app> — المشروع `nicks` في حساب Vercel.
+
+ملاحظات مهمة:
+
+1. **حماية النشر (Deployment Protection):** الحساب يفعّل «Vercel Authentication» افتراضيًا، لذا يظهر
+   رابط النشر لغير المسجّلين في Vercel شاشة تسجيل الدخول. لجعل التطبيق عامًا:
+   Project → Settings → Deployment Protection → Vercel Authentication → **Disabled**
+   (أو اربط دومين مخصّص، فالدومينات المخصّصة مستثناة من هذه الحماية).
+2. **ربط المستودع:** تكامل GitHub غير ممنوح لهذا المستودع بعد، لذلك النشر الحالي يستخدم
+   `deploy/vercel-bootstrap` (ينزّل الشيفرة من GitHub أثناء البناء). لتفعيل النشر التلقائي عند كل دفعة:
+   ثبّت تطبيق Vercel في GitHub لهذا المستودع ثم اربطه من Project → Settings → Git، وبعدها
+   احذف `buildCommand` المخصّص (`node bootstrap.mjs && next build`) واستخدم البناء الافتراضي `next build`.
+3. أضف متغيرات البيئة `NEXT_PUBLIC_SUPABASE_URL` و `NEXT_PUBLIC_SUPABASE_ANON_KEY` (مضافة بالفعل).
+4. بعد أي تغيير في رابط النشر، حدّث Redirect URLs في Supabase → Authentication → URL Configuration.
 
 ---
 

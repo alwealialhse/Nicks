@@ -109,17 +109,23 @@ export default async function LibraryPage({ params }: { params: Promise<{ slug: 
     <div className="space-y-4">
       <Header title={entry.label} />
       {items.length ? (
-        <div className="space-y-3">
-          {items.map((item) =>
-            item.kind === "article" ? (
-              <WideCard key={item.id} item={item} />
-            ) : (
-              <div key={item.id} className="grid grid-cols-2 gap-3">
-                <ContentCard item={item} width="w-full" ratio="aspect-[4/3]" />
-              </div>
-            ),
-          )}
-        </div>
+        items.some((item) => item.kind === "article") ? (
+          <div className="space-y-3">
+            {items.map((item) =>
+              item.kind === "article" ? (
+                <WideCard key={item.id} item={item} />
+              ) : (
+                <ContentCard key={item.id} item={item} width="w-full" ratio="aspect-[16/9]" />
+              ),
+            )}
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 gap-x-3 gap-y-5">
+            {items.map((item) => (
+              <ContentCard key={item.id} item={item} width="w-full" ratio="aspect-[4/3]" />
+            ))}
+          </div>
+        )
       ) : (
         <EmptyState
           title={slug === "reviews" ? "لم تكتب مراجعات بعد" : "لا يوجد شيء محفوظ هنا بعد"}
