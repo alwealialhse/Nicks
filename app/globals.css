@@ -126,6 +126,17 @@ body {
     @apply relative pr-3 text-[19px] font-bold leading-8;
   }
 
+  .gradient-text {
+    background-image: linear-gradient(90deg, #3ec7ff 0%, #7b8cff 42%, #ff3d8b 82%, #ff5b6e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gradient-text::before {
+    background: linear-gradient(180deg, #3ec7ff, #ff3d8b);
+  }
+
   .section-title::before {
     content: "";
     position: absolute;

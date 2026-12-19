@@ -17,7 +17,7 @@ import type {
 } from "@/lib/types";
 
 const CONTENT_FIELDS =
-  "id,slug,kind,title,subtitle,excerpt,body,cover_url,media_url,category,status,author_id,author_name,company,city,location,starts_at,ends_at,likes_count,views_count,comments_count,duration_seconds,is_featured,published_at";
+  "id,slug,kind,title,subtitle,excerpt,body,cover_url,media_url,category,status,author_id,author_name,company,city,location,starts_at,ends_at,likes_count,views_count,comments_count,duration_seconds,rating,episodes,release_year,media_format,is_featured,published_at";
 
 type Response<T> = { data: T | null; error: unknown };
 
@@ -111,6 +111,18 @@ export async function getContentBySlug(slug: string): Promise<ContentItem | null
       return (data as unknown as ContentItem) ?? null;
     },
     () => DEMO_CONTENT.find((item) => item.slug === slug) ?? null,
+  );
+}
+
+export async function getUnreadCount(): Promise<number> {
+  return read(
+    async () => {
+      const supabase = await createClient();
+      const { data, error } = await supabase.rpc("app_unread_count");
+      if (error) throw error;
+      return Number(data ?? 0);
+    },
+    () => 12,
   );
 }
 

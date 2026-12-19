@@ -12,30 +12,30 @@ const ITEMS = [
   { href: "/me", label: "حسابي", icon: User },
 ];
 
-export function BottomNav({ avatarUrl }: { avatarUrl?: string | null }) {
+export function BottomNav({
+  avatarUrl,
+  unreadCount = 0,
+}: {
+  avatarUrl?: string | null;
+  unreadCount?: number;
+}) {
   const pathname = usePathname() ?? "/";
-
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
     <nav className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center pb-[max(10px,env(safe-area-inset-bottom))]">
-      <div className="pointer-events-auto mx-4 flex w-full max-w-[500px] items-center justify-between gap-1 rounded-[28px] nav-glass px-2.5 py-2 shadow-card">
+      <div className="pointer-events-auto mx-4 flex w-full max-w-[500px] items-center justify-between gap-1 rounded-[30px] nav-glass px-3 py-2 shadow-card">
         {ITEMS.map((item) => {
           const active = isActive(item.href);
           const IconCmp = item.icon;
           const isProfile = item.href === "/me";
+          const showBadge = item.href === "/chat" && unreadCount > 0;
+
           return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="relative flex flex-1 flex-col items-center gap-1 py-1"
-            >
+            <Link key={item.href} href={item.href} className="relative py-1" aria-label={item.label}>
               <span
-                className={`relative flex h-9 w-9 items-center justify-center rounded-full transition ${
-                  active
-                    ? "nav-active-icon"
-                    : "text-mute"
+                className={`relative flex items-center justify-center rounded-full transition-all ${
+                  active ? "h-10 w-[56px] rounded-[16px] bg-mint text-[#04140d]" : "h-9 w-9 text-mute"
                 }`}
               >
                 {isProfile && avatarUrl ? (
@@ -44,20 +44,23 @@ export function BottomNav({ avatarUrl }: { avatarUrl?: string | null }) {
                     src={avatarUrl}
                     alt="حسابي"
                     className={`h-7 w-7 rounded-full border object-cover ${
-                      active ? "border-mint" : "border-line"
+                      active ? "border-[#04140d]/40" : "border-line"
                     }`}
                   />
                 ) : (
-                  <IconCmp className="h-[19px] w-[19px]" strokeWidth={active ? 2.2 : 1.8} />
+                  <IconCmp
+                    className={`h-[19px] w-[19px] ${active && isProfile ? "" : ""}`}
+                    strokeWidth={active ? 2.3 : 1.8}
+                  />
                 )}
-                {isProfile ? (
-                  <span className="absolute -left-0.5 top-0 h-2 w-2 rounded-full border border-[var(--bg)] bg-mint" />
+                {isProfile && !active ? (
+                  <span className="absolute -left-0.5 top-0 h-2 w-2 rounded-full border border-[var(--bg)] bg-emerald-400" />
                 ) : null}
-              </span>
-              <span
-                className={`text-[10.5px] font-semibold ${active ? "text-ink" : "text-mute"}`}
-              >
-                {item.label}
+                {showBadge ? (
+                  <span className="absolute -left-1.5 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-rose-500 px-1 text-[9.5px] font-extrabold text-white ring-2 ring-[var(--nav)]">
+                    {unreadCount > 99 ? "99+" : unreadCount}
+                  </span>
+                ) : null}
               </span>
             </Link>
           );

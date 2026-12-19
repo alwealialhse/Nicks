@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronRight, Globe, Moon, ShieldCheck, User } from "lucide-react";
 import { getCurrentUser } from "@/lib/supabase/server";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export const dynamic = "force-dynamic";
 
@@ -19,7 +20,15 @@ export default async function SettingsPage() {
       <div className="card divide-y divide-line">
         <Row icon={<User className="h-4 w-4" />} label="الحساب" value={profile?.display_name ?? "زائر"} href={user ? "/me" : "/login"} />
         <Row icon={<Globe className="h-4 w-4" />} label="لغة المجتمع" value="تُختار من صفحة المجتمع" href="/community" />
-        <Row icon={<Moon className="h-4 w-4" />} label="المظهر" value="فاتح / داكن من الأعلى" />
+        <div className="flex items-center justify-between gap-3 px-4 py-3">
+          <span className="flex items-center gap-2.5 text-[13px] font-semibold">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent/15 text-accent">
+              <Moon className="h-4 w-4" />
+            </span>
+            المظهر
+          </span>
+          <ThemeToggle />
+        </div>
         <Row icon={<ShieldCheck className="h-4 w-4" />} label="الخصوصية والشروط" value="مقروءة" href="/support" />
       </div>
 

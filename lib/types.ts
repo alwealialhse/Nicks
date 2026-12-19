@@ -55,6 +55,10 @@ export type ContentItem = {
   views_count: number;
   comments_count: number;
   duration_seconds: number | null;
+  rating: number | null;
+  episodes: number | null;
+  release_year: number | null;
+  media_format: string | null;
   is_featured: boolean;
   published_at: string;
   author?: Pick<Profile, "username" | "avatar_url" | "display_name" | "is_verified"> | null;
@@ -83,6 +87,8 @@ export type Group = {
   privacy: string;
   members_count: number;
   owner_id: string | null;
+  reactions: string | null;
+  room_cover_url: string | null;
   created_at: string;
 };
 

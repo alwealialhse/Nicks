@@ -5,21 +5,36 @@ export function SectionHeader({
   title,
   href,
   action = "المزيد",
+  gradient = false,
+  tabs,
+  icon,
 }: {
   title: string;
   href?: string;
   action?: string;
+  gradient?: boolean;
+  tabs?: React.ReactNode;
+  icon?: React.ReactNode;
 }) {
   return (
-    <div className="mb-3 flex items-center justify-between">
-      <h2 className="section-title">{title}</h2>
+    <div className="mb-3 flex items-center gap-2">
+      <h2
+        className={`section-title flex items-center gap-1.5 whitespace-nowrap text-[17.5px] ${
+          gradient ? "gradient-text" : ""
+        }`}
+      >
+        {title}
+        {icon}
+      </h2>
+      <div className="min-w-0 flex-1" />
+      {tabs}
       {href ? (
         <Link
           href={href}
-          className="flex items-center gap-1 text-[13px] font-semibold text-accent transition hover:opacity-80"
+          className="flex shrink-0 items-center gap-0.5 text-[12.5px] font-semibold text-accent transition hover:opacity-80"
         >
           {action}
-          <ChevronLeft className="h-4 w-4" strokeWidth={2.2} />
+          <ChevronLeft className="h-3.5 w-3.5" strokeWidth={2.4} />
         </Link>
       ) : null}
     </div>
