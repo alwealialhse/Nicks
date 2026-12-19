@@ -73,7 +73,7 @@ npm run dev                  # http://localhost:3000
 ## النشر على Vercel
 
 **النشر الحالي (production):** <https://nicks-ragnarok-8fd3.vercel.app> — المشروع `nicks` في حساب Vercel.
-آخر نشر: `dpl_DdUoMRagS5duZX6RX2V4LiWwhgEQ` (READY، مبني من `arena/4c152327-nicks`).
+آخر نشر: `dpl_814s8xXnGAoTavj48LdESCsohTzj` (READY، مبني من `arena/4c152327-nicks`).
 
 **الرئيسية (آخر تحديث):** كاروسيل علوي يتغيّر تلقائيًا كل ٣ ثوان، صف الأعضاء النشطين،
 «أحدث نشاط للمجموعات»، «أخبار مميزة»، «أحدث الفعاليات النشطة»، قسم الموسم بملصقات التقييم،
