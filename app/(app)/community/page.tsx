@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { Compass, Globe, UserPlus, Zap } from "lucide-react";
+import { Award } from "lucide-react";
 import { getCommunityPosts, getFollowingPosts, getGroups } from "@/lib/queries";
 import { getCurrentUser } from "@/lib/supabase/server";
 import { ComposeBox } from "@/components/ComposeBox";
@@ -31,17 +31,24 @@ export default async function CommunityPage({
   const postsList = tab === "following" ? following : latest;
 
   const tabs = [
-    { key: "explore", label: "استكشف", icon: <Compass className="h-4 w-4" /> },
-    { key: "now", label: "ينشر الآن", icon: <Zap className="h-4 w-4" /> },
-    { key: "following", label: "المتابعة", icon: <UserPlus className="h-4 w-4" /> },
-    { key: "groups", label: "المجموعات", icon: <Globe className="h-4 w-4" /> },
+    { key: "explore", label: "استكشف" },
+    { key: "now", label: "ينشر الآن" },
+    { key: "following", label: "المتابعة" },
   ];
 
   return (
-    <div className="-mx-4 space-y-4">
+    <div className="-mx-4">
       {/* شريط التبويبات */}
-      <div className="flex items-center justify-between gap-2 border-b border-line px-4 pb-2 pt-1">
-        <div className="scroll-x flex-1 items-center gap-5">
+      <div className="topbar-glass sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-line px-4 pb-3 pt-4">
+        <Link
+          href="/me"
+          aria-label="شاراتي"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-ink/85"
+        >
+          <Award className="h-[18px] w-[18px]" strokeWidth={1.9} />
+        </Link>
+
+        <nav className="flex flex-1 items-center justify-center gap-6">
           {tabs.map((item) => {
             const href = item.key === "explore" ? "/community" : `/community?tab=${item.key}`;
             const active = tab === item.key;
@@ -49,43 +56,45 @@ export default async function CommunityPage({
               <Link
                 key={item.key}
                 href={href}
-                className={`relative flex shrink-0 items-center gap-1.5 pb-1.5 text-[13.5px] font-bold transition ${
-                  active ? "text-ink" : "text-mute"
+                className={`relative shrink-0 text-[14.5px] font-extrabold transition ${
+                  active ? "text-accent" : "text-ink/85"
                 }`}
               >
-                {item.icon}
                 {item.label}
                 {active ? (
-                  <span className="absolute -bottom-[9px] h-[3px] w-10 rounded-full bg-accent" />
+                  <span className="absolute inset-x-0 -bottom-[14px] h-[3px] rounded-full bg-accent" />
                 ) : null}
               </Link>
             );
           })}
-        </div>
+        </nav>
+
         <LanguageSwitcher current={lang} />
       </div>
 
-      <div className="px-4">
-        {tab === "groups" ? (
-          <div className="space-y-2.5">
-            {groups.length ? (
-              groups.map((group) => <GroupCard key={group.id} group={group} />)
-            ) : (
-              <EmptyState title="لا توجد مجموعات مطابقة" hint="جرّب تغيير لغة المجتمع." />
-            )}
-          </div>
-        ) : (
-          <div className="space-y-3">
-            {tab === "now" ? (
+      {tab === "groups" ? (
+        <div className="space-y-2.5 px-4 pt-4">
+          {groups.length ? (
+            groups.map((group) => <GroupCard key={group.id} group={group} />)
+          ) : (
+            <EmptyState title="لا توجد مجموعات مطابقة" hint="جرّب تغيير لغة المجتمع." />
+          )}
+        </div>
+      ) : (
+        <>
+          {tab === "now" ? (
+            <div className="px-4 pt-4">
               <ComposeBox
                 avatarUrl={profile?.avatar_url}
                 displayName={profile?.display_name}
                 isAuthed={Boolean(user)}
                 language={lang === "all" ? "ar" : lang}
               />
-            ) : null}
+            </div>
+          ) : null}
 
-            {!user && tab === "following" ? (
+          {!user && tab === "following" ? (
+            <div className="px-4 pt-4">
               <EmptyState
                 title="تابع مبدعين لترى منشوراتهم هنا"
                 hint="سجّل الدخول وابدأ بمتابعة الرسامين والكتّاب وصنّاع المحتوى."
@@ -95,12 +104,18 @@ export default async function CommunityPage({
                   </Link>
                 }
               />
-            ) : null}
+            </div>
+          ) : null}
 
-            {postsList.length ? (
-              postsList.map((post) => <PostCard key={post.id} post={post} />)
-            ) : (
-              tab !== "following" || user ? (
+          {postsList.length ? (
+            <div className="divide-y divide-line/70">
+              {postsList.map((post) => (
+                <PostCard key={post.id} post={post} />
+              ))}
+            </div>
+          ) : (
+            <div className="px-4 pt-4">
+              {tab !== "following" || user ? (
                 <EmptyState
                   variant="sparkles"
                   title={tab === "following" ? "لا يوجد جديد ممن تتابعهم" : "لا يوجد محتوى مميز بعد."}
@@ -115,11 +130,11 @@ export default async function CommunityPage({
                     </Link>
                   }
                 />
-              ) : null
-            )}
-          </div>
-        )}
-      </div>
+              ) : null}
+            </div>
+          )}
+        </>
+      )}
     </div>
   );
 }

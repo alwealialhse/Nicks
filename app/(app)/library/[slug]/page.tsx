@@ -6,7 +6,6 @@ import {
   getSavedItems,
   getSavedPosts,
   getProfiles,
-  getBookmarkedIds,
   getLikedIds,
 } from "@/lib/queries";
 import { getCurrentUser } from "@/lib/supabase/server";
@@ -68,12 +67,12 @@ export default async function LibraryPage({ params }: { params: Promise<{ slug: 
   }
 
   if (slug === "saved-posts" || slug === "hidden" || slug === "archive") {
-    const [posts, bookmarks] = await Promise.all([getSavedPosts(user.id), getBookmarkedIds(user.id)]);
+    const [posts] = await Promise.all([getSavedPosts(user.id)]);
     return (
       <div className="space-y-4">
         <Header title={entry.label} />
         {slug === "saved-posts" && posts.length ? (
-          posts.map((post) => <PostCard key={post.id} post={post} saved={bookmarks.has(post.id)} />)
+          posts.map((post) => <PostCard key={post.id} post={post} />)
         ) : (
           <EmptyState
             title={slug === "saved-posts" ? "لا توجد منشورات محفوظة" : "الأرشيف فارغ"}
