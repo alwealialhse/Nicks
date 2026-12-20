@@ -73,7 +73,10 @@ npm run dev                  # http://localhost:3000
 ## النشر على Vercel
 
 **النشر الحالي (production):** <https://nicks-ragnarok-8fd3.vercel.app> — المشروع `nicks` في حساب Vercel.
-آخر نشر: `dpl_FS4q92Xa6qYqEFJJujaMYiL6mc2k` (READY، مبني من `arena/4c152327-nicks`).
+آخر نشر: `dpl_HhBVfF6ptKZv9aoNS2sXtVpo7XE2` (READY، مبني من `arena/4c152327-nicks`).
+
+**قواعد الريلز:** مدة الريل ٣٠ ثانية كحد أقصى (مفروض في الواجهة + الخادم + قيد CHECK في PostgreSQL)،
+وفاصل ٥ دقائق بين كل ريل وآخر للمستخدم نفسه (مشغّل `app_reel_cooldown_trg` + عدّاد في نافذة النشر).
 
 **الرئيسية (آخر تحديث):** كاروسيل علوي يتغيّر تلقائيًا كل ٣ ثوان، صف الأعضاء النشطين،
 «أحدث نشاط للمجموعات»، «أخبار مميزة»، «أحدث الفعاليات النشطة»، قسم الموسم بملصقات التقييم،
