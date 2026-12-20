@@ -199,6 +199,18 @@ export async function getReels(limit = 10): Promise<ContentItem[]> {
   return getContent({ kind: "reel", limit, orderBy: "published_at" });
 }
 
+export async function getNextReelAt(): Promise<string | null> {
+  return read(
+    async () => {
+      const supabase = await createClient();
+      const { data, error } = await supabase.rpc("app_next_reel_at");
+      if (error) throw error;
+      return typeof data === "string" ? data : null;
+    },
+    () => null,
+  );
+}
+
 export async function getMyGroups(userId: string): Promise<Group[]> {
   return read(
     async () => {

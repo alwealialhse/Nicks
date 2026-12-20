@@ -3,6 +3,12 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import {
+  REEL_COOLDOWN_MS,
+  REEL_COOLDOWN_MINUTES,
+  REEL_MAX_SECONDS,
+  formatClock,
+} from "@/lib/reels";
 
 type ActionResult = { ok: boolean; message?: string; state?: "on" | "off" };
 
@@ -233,4 +239,85 @@ export async function signOut(): Promise<void> {
   const supabase = await createClient();
   await supabase.auth.signOut();
   redirect("/");
+}
+
+export async function createReel(
+  formData: FormData,
+): Promise<ActionResult & { nextAllowedAt?: string }> {
+  const title = String(formData.get("title") ?? "").trim();
+  const mediaUrl = String(formData.get("media_url") ?? "").trim();
+  const duration = Number(formData.get("duration_seconds") ?? 0);
+
+  if (title.length < 2) return { ok: false, message: "اكتب وصفًا قصيرًا للريل" };
+  if (!/^https?:\/\//i.test(mediaUrl)) return { ok: false, message: "أضف رابط فيديو صحيحًا" };
+  if (!Number.isFinite(duration) || duration < 1) {
+    return { ok: false, message: "حدّد مدة الريل بالثواني" };
+  }
+  if (duration > REEL_MAX_SECONDS) {
+    return { ok: false, message: `أقصى مدة للريل ${REEL_MAX_SECONDS} ثانية فقط` };
+  }
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { ok: false, message: "سجّل الدخول لنشر ريل" };
+
+  const { data: profile } = await supabase
+    .from("app_profiles")
+    .select("id,display_name")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  // الفاصل الزمني: ٥ دقائق بين كل ريل وآخر
+  const { data: lastReel } = await supabase
+    .from("app_content")
+    .select("created_at")
+    .eq("kind", "reel")
+    .eq("author_id", user.id)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (lastReel?.created_at) {
+    const nextAt = new Date(lastReel.created_at).getTime() + REEL_COOLDOWN_MS;
+    if (Date.now() < nextAt) {
+      const waitSeconds = Math.ceil((nextAt - Date.now()) / 1000);
+      return {
+        ok: false,
+        message: `عليك الانتظار ${formatClock(waitSeconds)} — الفاصل بين الريلز ${REEL_COOLDOWN_MINUTES} دقائق`,
+        nextAllowedAt: new Date(nextAt).toISOString(),
+      };
+    }
+  }
+
+  const { error } = await supabase.from("app_content").insert({
+    kind: "reel",
+    title,
+    subtitle: "ريلز",
+    media_url: mediaUrl,
+    media_format: "ريلز",
+    duration_seconds: Math.round(duration),
+    status: "published",
+    author_id: user.id,
+    author_name: profile?.display_name ?? null,
+    published_at: new Date().toISOString(),
+  });
+
+  if (error) {
+    if (error.message?.includes("REEL_COOLDOWN")) {
+      return {
+        ok: false,
+        message: `الفاصل بين الريلز ${REEL_COOLDOWN_MINUTES} دقائق — حاول بعد قليل`,
+      };
+    }
+    if (error.message?.includes("app_content_reel_duration_ck")) {
+      return { ok: false, message: `أقصى مدة للريل ${REEL_MAX_SECONDS} ثانية فقط` };
+    }
+    return { ok: false, message: "تعذّر نشر الريل، حاول لاحقًا" };
+  }
+
+  revalidatePath("/reels");
+  revalidatePath("/");
+  return { ok: true };
 }
