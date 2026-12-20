@@ -12,7 +12,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   return (
     <div className="relative px-4 pb-28">
       <NavProgress />
-      <TopBarSlot hideOn={["/community", "/chat", "/reels"]}>
+      <TopBarSlot hideOn={["/community", "/chat", "/reels", "/me"]}>
         <TopBar avatarUrl={profile?.avatar_url ?? null} />
       </TopBarSlot>
       <main>
