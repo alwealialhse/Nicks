@@ -158,6 +158,26 @@ body {
     display: none;
   }
 
+  .skeleton {
+    background: linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--card) 82%, transparent) 20%,
+      color-mix(in srgb, var(--card-2) 92%, transparent) 40%,
+      color-mix(in srgb, var(--card) 82%, transparent) 60%
+    );
+    background-size: 240% 100%;
+    animation: skeletonShift 1.5s ease-in-out infinite;
+  }
+
+  @keyframes skeletonShift {
+    0% {
+      background-position: 120% 0;
+    }
+    100% {
+      background-position: -40% 0;
+    }
+  }
+
   .topbar-glass {
     background: color-mix(in srgb, var(--bg) 88%, transparent);
     backdrop-filter: blur(18px) saturate(140%);
@@ -229,4 +249,57 @@ body {
 }
 .no-scrollbar {
   scrollbar-width: none;
+}
+
+
+/* انتقالات ناعمة بين الصفحات */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes navGrow {
+  from {
+    transform: scaleX(0.15);
+  }
+  to {
+    transform: scaleX(0.92);
+  }
+}
+
+.page-enter {
+  animation: pageEnter 0.32s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.nav-progress {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  height: 2px;
+  z-index: 70;
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(47, 168, 224, 0.6);
+  transform-origin: right center;
+  transform: scaleX(0);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.nav-progress-on {
+  opacity: 1;
+  animation: navGrow 9s cubic-bezier(0.1, 0.7, 0.2, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .nav-progress-on {
+    animation: none;
+  }
 }

@@ -35,7 +35,7 @@ export function BottomNav({
             <Link key={item.href} href={item.href} className="relative py-1" aria-label={item.label}>
               <span
                 className={`relative flex items-center justify-center rounded-full transition-all ${
-                  active ? "h-10 w-[56px] rounded-[16px] bg-mint text-[#04140d]" : "h-9 w-9 text-mute"
+                  active ? "h-10 w-[56px] rounded-[16px] bg-accent text-[#04121a]" : "h-9 w-9 text-mute"
                 }`}
               >
                 {isProfile && avatarUrl ? (
@@ -50,7 +50,7 @@ export function BottomNav({
                 ) : (
                   <IconCmp
                     className={`h-[19px] w-[19px] ${active && isProfile ? "" : ""}`}
-                    strokeWidth={active ? 2.3 : 1.8}
+                    strokeWidth={active ? 2.2 : 1.85}
                   />
                 )}
                 {isProfile && !active ? (

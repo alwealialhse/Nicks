@@ -4,7 +4,13 @@ import { useState } from "react";
 import { ShieldCheck } from "lucide-react";
 import { Sheet } from "@/components/Sheet";
 
-export function RulesSheet({ variant = "chat" }: { variant?: "chat" | "community" }) {
+export function RulesSheet({
+  variant = "chat",
+  className,
+}: {
+  variant?: "chat" | "community";
+  className?: string;
+}) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -13,7 +19,9 @@ export function RulesSheet({ variant = "chat" }: { variant?: "chat" | "community
         type="button"
         onClick={() => setOpen(true)}
         aria-label="الشروط والقوانين"
-        className="flex h-10 w-10 items-center justify-center rounded-full text-mint"
+        className={
+          className ?? "flex h-10 w-10 items-center justify-center rounded-full text-mint"
+        }
       >
         <ShieldCheck className="h-6 w-6" strokeWidth={1.8} />
       </button>

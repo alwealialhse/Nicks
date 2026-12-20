@@ -99,6 +99,7 @@ export type Conversation = {
   group_id: string | null;
   last_message: string | null;
   last_message_at: string;
+  unread_count?: number;
 };
 
 export type Message = {

@@ -199,6 +199,22 @@ export async function getReels(limit = 10): Promise<ContentItem[]> {
   return getContent({ kind: "reel", limit, orderBy: "published_at" });
 }
 
+export async function getMyGroups(userId: string): Promise<Group[]> {
+  return read(
+    async () => {
+      const supabase = await createClient();
+      const { data, error } = await supabase
+        .from("app_group_members")
+        .select("group:app_groups(*)")
+        .eq("user_id", userId);
+      if (error) throw error;
+      const rows = (data ?? []) as unknown as { group: Group | null }[];
+      return rows.map((row) => row.group).filter((group): group is Group => Boolean(group));
+    },
+    () => [],
+  );
+}
+
 export async function getGroupById(id: string): Promise<Group | null> {
   return read(
     async () => {

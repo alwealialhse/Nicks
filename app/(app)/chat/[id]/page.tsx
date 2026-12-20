@@ -18,7 +18,7 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
 
   return (
     <div className="-mx-4">
-      <div className="flex items-center justify-between border-b border-line px-4 pb-2.5">
+      <div className="topbar-glass sticky top-0 z-30 flex items-center justify-between border-b border-line px-4 pb-2.5 pt-3">
         <div className="flex items-center gap-2">
           <Link href="/chat" className="text-mute" aria-label="رجوع">
             <ChevronRight className="h-5 w-5" />
@@ -30,7 +30,10 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
             </p>
           </div>
         </div>
-        <RulesSheet />
+        <RulesSheet
+          variant="chat"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-card2 text-mint"
+        />
       </div>
 
       <div className="px-4">

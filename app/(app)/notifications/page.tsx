@@ -12,10 +12,11 @@ export default async function NotificationsPage() {
   const items = user ? await getNotifications(user.id) : [];
 
   return (
-    <div className="space-y-4">
-      <h1 className="section-title">الإشعارات</h1>
+    <div className="-mx-4 space-y-4">
+      <h1 className="section-title px-4">الإشعارات</h1>
 
       {!user ? (
+        <div className="px-4">
         <EmptyState
           title="سجّل الدخول لعرض إشعاراتك"
           hint="ستصلك تنبيهات بالفعاليات والردود والأعمال الجديدة."
@@ -25,20 +26,21 @@ export default async function NotificationsPage() {
             </Link>
           }
         />
+        </div>
       ) : items.length ? (
-        <div className="space-y-2">
+        <div className="divide-y divide-line/70">
           {items.map((item) => (
             <div
               key={item.id}
-              className={`card flex items-start gap-3 p-3.5 ${
+              className={`flex items-start gap-3 px-4 py-3.5 transition active:bg-white/[0.03] ${
                 item.is_read ? "opacity-70" : ""
               }`}
             >
-              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent">
+              <span className="mt-0.5 flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-2xl bg-accent/15 text-accent">
                 <Icon name={item.icon ?? "sparkles"} className="h-4 w-4" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-[13px] font-bold">{item.title}</p>
+                <p className="text-[14px] font-bold">{item.title}</p>
                 <p className="mt-0.5 text-[11.5px] leading-5 text-mute">{item.body}</p>
                 <p className="mt-1 text-[10.5px] text-mute/70">{relativeTime(item.created_at)}</p>
               </div>
@@ -46,7 +48,9 @@ export default async function NotificationsPage() {
           ))}
         </div>
       ) : (
-        <EmptyState title="لا توجد إشعارات" hint="ستظهر هنا تنبيهات المجتمع والفعاليات." />
+        <div className="px-4">
+          <EmptyState title="لا توجد إشعارات" hint="ستظهر هنا تنبيهات المجتمع والفعاليات." />
+        </div>
       )}
     </div>
   );

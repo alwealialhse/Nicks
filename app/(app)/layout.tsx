@@ -1,4 +1,6 @@
 import { BottomNav } from "@/components/BottomNav";
+import { NavProgress } from "@/components/NavProgress";
+import { PageTransition } from "@/components/PageTransition";
 import { TopBar } from "@/components/TopBar";
 import { TopBarSlot } from "@/components/TopBarSlot";
 import { getCurrentUser } from "@/lib/supabase/server";
@@ -9,10 +11,13 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   return (
     <div className="relative px-4 pb-28">
-      <TopBarSlot hideOn={["/community"]}>
+      <NavProgress />
+      <TopBarSlot hideOn={["/community", "/chat"]}>
         <TopBar avatarUrl={profile?.avatar_url ?? null} />
       </TopBarSlot>
-      <main className="animate-fade-up">{children}</main>
+      <main>
+        <PageTransition>{children}</PageTransition>
+      </main>
       <BottomNav avatarUrl={profile?.avatar_url ?? null} unreadCount={unreadCount} />
     </div>
   );
